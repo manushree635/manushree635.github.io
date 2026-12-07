@@ -3,79 +3,31 @@
 {%- assign primary_url = entry.html -%}
 {%- if primary_url == nil and entry.arxiv -%}{%- assign primary_url = "https://arxiv.org/abs/" | append: entry.arxiv -%}{%- endif -%}
 {%- if primary_url == nil and entry.pdf -%}{%- assign primary_url = entry.pdf -%}{%- endif -%}
-{%- assign category = entry.category | default: "other" -%}
-
-<div class="pub" id="{{ entry.key }}" data-category="{{ category }}">
-  <div class="pub-meta">
-    {%- if entry.abbr -%}
-      <span class="pub-badge pub-badge--{{ category }}">{{ entry.abbr }}</span>
-    {%- endif -%}
+<div class="pub" id="{{ entry.key }}">
+  <div class="pub-title">
+    {%- if primary_url -%}<a href="{{ primary_url }}">{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
   </div>
-
-  <div class="pub-body">
-    <div class="pub-title">
-      {%- if primary_url -%}
-        <a href="{{ primary_url }}">{{ entry.title }}</a>
-      {%- else -%}
-        {{ entry.title }}
-      {%- endif -%}
-    </div>
-
-    {%- if entry.author_array.size > 0 %}
-    <div class="pub-authors">
-      {%- for author in entry.author_array -%}
-        {%- assign author_is_self = false -%}
-        {%- if author.last contains site.scholar.last_name and site.scholar.first_name contains author.first -%}
-          {%- assign author_is_self = true -%}
-        {%- endif -%}
-        {%- assign coauthor_url = nil -%}
-        {%- if site.data.coauthors[author.last] -%}
-          {%- for coauthor in site.data.coauthors[author.last] -%}
-            {%- if coauthor.firstname contains author.first -%}
-              {%- assign coauthor_url = coauthor.url -%}{%- break -%}
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endif -%}
-        {%- unless forloop.first -%}{%- if forloop.last -%}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif -%}{%- endunless -%}
-        {%- if author_is_self -%}
-          <span class="pub-self">{{ author.first }} {{ author.last }}</span>
-        {%- elsif coauthor_url -%}
-          <a href="{{ coauthor_url }}">{{ author.first }} {{ author.last }}</a>
-        {%- else -%}
-          {{ author.first }} {{ author.last }}
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-    {%- endif %}
-
-    <div class="pub-venue">
-      {%- if entry.type == "inproceedings" -%}{{ entry.booktitle }}{%- else -%}{{ entry.journal }}{%- endif -%}
-      {%- if entry.year %}, {{ entry.year }}{% endif -%}
-    </div>
-    {%- if entry.note %}
-    <div class="pub-note">{{ entry.note }}</div>
-    {%- endif %}
-
-    <div class="links">
-      {%- if entry.html %}<a href="{{ entry.html }}" class="pub-link"><i class="fas fa-globe"></i> Project</a>{% endif -%}
-      {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="pub-link"><i class="ai ai-arxiv"></i> arXiv</a>{% endif -%}
-      {%- if entry.pdf -%}
-        {%- if entry.pdf contains '://' %}<a href="{{ entry.pdf }}" class="pub-link"><i class="fas fa-file-pdf"></i> PDF</a>
-        {%- else %}<a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="pub-link"><i class="fas fa-file-pdf"></i> PDF</a>{% endif -%}
-      {%- endif -%}
-      {%- if entry.code %}<a href="{{ entry.code }}" class="pub-link"><i class="fab fa-github"></i> Code</a>{% endif -%}
-      {%- if entry.poster %}<a href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}{% endif %}" class="pub-link"><i class="fas fa-image"></i> Poster</a>{% endif -%}
-      {%- if entry.slides %}<a href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}" class="pub-link"><i class="fas fa-chalkboard"></i> Slides</a>{% endif -%}
-      {%- if entry.blog %}<a href="{{ entry.blog }}" class="pub-link"><i class="fas fa-pen"></i> Blog</a>{% endif -%}
-      {%- if entry.abstract %}<a class="abstract pub-link" role="button"><i class="fas fa-align-left"></i> Abstract</a>{% endif -%}
-      {%- if entry.bibtex_show %}<a class="bibtex pub-link" role="button"><i class="fas fa-quote-right"></i> BibTeX</a>{% endif %}
-    </div>
-
-    {%- if entry.abstract %}
-    <div class="abstract hidden"><p>{{ entry.abstract }}</p></div>
-    {%- endif %}
-    {%- if entry.bibtex_show %}
-    <div class="bibtex hidden">{% highlight bibtex %}{{ entry.bibtex }}{% endhighlight %}</div>
-    {%- endif %}
+  {%- if entry.author_array.size > 0 %}
+  <div class="pub-authors">
+    {%- for author in entry.author_array -%}
+      {%- assign author_is_self = false -%}
+      {%- if author.last contains site.scholar.last_name and site.scholar.first_name contains author.first -%}{%- assign author_is_self = true -%}{%- endif -%}
+      {%- unless forloop.first -%}{%- if forloop.last -%}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif -%}{%- endunless -%}
+      {%- if author_is_self -%}<strong>{{ author.first }} {{ author.last }}</strong>{%- else -%}{{ author.first }} {{ author.last }}{%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif %}
+  <div class="pub-venue">
+    <em>{%- if entry.type == "inproceedings" -%}{{ entry.booktitle }}{%- else -%}{{ entry.journal }}{%- endif -%}</em>{%- if entry.year %}, {{ entry.year }}{% endif -%}
+    {%- if entry.note %}<span class="pub-note"> · {{ entry.note }}</span>{% endif -%}
+  </div>
+  <div class="pub-links">
+    {%- assign links = "" -%}
+    {%- if entry.html %}<a href="{{ entry.html }}">project page</a>{% endif -%}
+    {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif -%}
+    {%- if entry.pdf %}<a href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}">pdf</a>{% endif -%}
+    {%- if entry.code %}<a href="{{ entry.code }}">code</a>{% endif -%}
+    {%- if entry.poster %}<a href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}{% endif %}">poster</a>{% endif -%}
+    {%- if entry.slides %}<a href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}">slides</a>{% endif -%}
   </div>
 </div>

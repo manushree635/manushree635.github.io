@@ -1,34 +1,18 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
   <head>
-    {% if page.redirect %}<meta http-equiv="refresh" content="3; url={{ site.baseurl | prepend: site.url }}/" />{% endif %}
+    {% if page.redirect_to %}<meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">{% endif %}
     {% include head.html %}
   </head>
-
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-
-    <!-- Header -->
-
-    {% include header.html %}
-
-    <!-- Content -->
-
-    <div class="container mt-5">
+  <body>
+    <div class="container">
       {{ content }}
     </div>
-
-    <!-- Footer -->
-
     {% include footer.html %}
-
   </body>
-
   {% include scripts/jquery.html %}
   {% include scripts/bootstrap.html %}
-  {% include scripts/mansory.html %}
   {% include scripts/misc.html %}
   {% include scripts/mathjax.html %}
   {% include scripts/analytics.html %}
-
 </html>

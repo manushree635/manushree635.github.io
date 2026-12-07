@@ -24,7 +24,8 @@
   .fa-moon { display: inline-block; }
 }
 
-html[data-theme='dark'] {
+@media (prefers-color-scheme: dark) {
+:root {
   --global-bg-color: #131416;
   --global-surface-color: #1b1d20;
   --global-code-bg-color: #{$code-bg-color-dark};
@@ -42,4 +43,5 @@ html[data-theme='dark'] {
 
   .fa-sun { display: inline-block; }
   .fa-moon { display: none; }
+}
 }

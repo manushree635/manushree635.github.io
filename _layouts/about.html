@@ -1,51 +1,48 @@
 ---
 layout: default
 ---
+<main class="onepage">
 
-<div class="home">
-
-  <section class="hero">
-    <div class="hero-text">
-      <h1 class="hero-name">{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}</h1>
-      {% if page.role %}<p class="hero-role">{{ page.role }}</p>{% endif %}
-      {% if page.affiliation %}<p class="hero-affiliation">{{ page.affiliation }}</p>{% endif %}
-
-      {% if page.interests %}
-      <ul class="hero-interests">
-        {% for interest in page.interests %}<li>{{ interest }}</li>{% endfor %}
-      </ul>
-      {% endif %}
-
-      <div class="hero-links">
-        {% if site.email %}<a class="hero-btn hero-btn--primary" href="mailto:{{ site.email | encode_email }}"><i class="fas fa-envelope"></i> Email</a>{% endif %}
-        {% if site.cv_link %}<a class="hero-btn" href="{{ site.cv_link | relative_url }}" target="_blank" rel="noopener"><i class="ai ai-cv"></i> CV</a>{% endif %}
-        {% if site.scholar_userid %}<a class="hero-btn" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a>{% endif %}
-        {% if site.github_username %}<a class="hero-btn" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>{% endif %}
-        {% if site.linkedin_username %}<a class="hero-btn" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>{% endif %}
-      </div>
+  <header class="intro">
+    <div class="intro-text">
+      <h1>{{ site.first_name }} {{ site.last_name }}</h1>
+      {% if page.role %}<p class="intro-role">{{ page.role }}</p>{% endif %}
+      <p class="intro-links">
+        {% if site.email %}<a href="mailto:{{ site.email | encode_email }}">Email</a>{% endif %}
+        {% if site.cv_link %}<a href="{{ site.cv_link | relative_url }}">CV</a>{% endif %}
+        {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
+        {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+        {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{% endif %}
+      </p>
     </div>
-
     {% if page.profile.image %}
-    <div class="hero-photo">
-      <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="Photo of {{ site.first_name }} {{ site.last_name }}">
-    </div>
+    <img class="intro-photo" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
     {% endif %}
-  </section>
+  </header>
 
-  <section class="home-section bio">
+  <section class="bio">
     {{ content }}
   </section>
 
-  {% if page.news %}
-  <section class="home-section">
-    {% include news.html %}
+  <section id="publications">
+    <h2>Publications</h2>
+    <p class="section-note">* equal contribution</p>
+    {% bibliography -f papers %}
   </section>
-  {% endif %}
 
-  {% if page.selected_papers %}
-  <section class="home-section">
-    {% include selected_papers.html %}
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="exp">
+      {% for job in site.data.experience %}
+      <li>
+        <div class="exp-head">
+          <span class="exp-org">{% if job.org_url %}<a href="{{ job.org_url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</span>
+          <span class="exp-dates">{{ job.dates }}</span>
+        </div>
+        <div class="exp-role">{{ job.role }}{% if job.advisors %} · with {% for a in job.advisors %}<a href="{{ a.url }}">{{ a.name }}</a>{% unless forloop.last %} and {% endunless %}{% endfor %}{% endif %}</div>
+      </li>
+      {% endfor %}
+    </ul>
   </section>
-  {% endif %}
 
-</div>
+</main>

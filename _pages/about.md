@@ -2,12 +2,7 @@
 layout: about
 title: about
 permalink: /
-role: PhD Student in Computer Science
-affiliation: Boston University
-interests:
-  - Representation learning
-  - Generative models
-  - Vision-language models
+role: PhD student in Computer Science, Boston University
 
 profile:
   image: profile_pic_manu.jpeg
@@ -16,14 +11,8 @@ news: false  # includes a list of news items
 selected_papers: false # includes a list of papers marked as "selected={true}"
 ---
 
-I'm a PhD student in Computer Science at Boston University, advised by [Prof. Deepti Ghadiyaram](https://deeptigp.github.io/), working on representation learning, generative models, and multimodal/vision-language models.
+I'm a PhD student in Computer Science at Boston University, advised by [Prof. Deepti Ghadiyaram](https://deeptigp.github.io/). I work on representation learning, generative models, and multimodal / vision-language models.
 
-I completed my MS in Computer Science at Georgia Tech, advised by [Prof. Humphrey Shi](https://www.humphreyshi.com/) and closely working with [Prof. Judy Hoffman](https://faculty.cc.gatech.edu/~judy/), where I built generalist multimodal LLMs spanning image, audio, and video, and worked on improving the smoothness of diffusion model latent spaces ([Smooth Diffusion](https://shi-labs.github.io/Smooth-Diffusion/), CVPR 2024). During my MS, I was also an ML Research intern with Adobe Research during summer 2024, where I worked at the intersection of HCI and NLP under [Balaji Krishnamurthy](https://scholar.google.com/citations?user=n8iUBg8AAAAJ&hl=en).
+Before BU, I did my MS in Computer Science at Georgia Tech, advised by [Prof. Humphrey Shi](https://www.humphreyshi.com/) and working closely with [Prof. Judy Hoffman](https://faculty.cc.gatech.edu/~judy/). There I built generalist multimodal LLMs spanning image, audio, and video, and worked on smoother latent spaces for diffusion models ([Smooth Diffusion](https://shi-labs.github.io/Smooth-Diffusion/), CVPR 2024). I've also interned at Adobe Research, IBM Research, Neural Garage, and IISc Bangalore.
 
-I previously interned at the Artificial Intelligence and Robotics Lab at IISc Bangalore, advised by [Prof. Suresh Sundaram](https://scholar.google.com/citations?hl=en&user=5iAMbhMAAAAJ) and [Dr. Chandan Gautam](https://scholar.google.com/citations?hl=en&user=G-e_OoIAAAAJ) on zero-shot learning and domain generalization. I also interned at IBM Research under [Dr. Diptikalyan Saha](https://scholar.google.com/citations?hl=en&user=epwtlHgAAAAJ) on interpretability repair of ML models, and at [Neural Garage](https://visualdub.in/) building the voice-cloning module for VisualDub. I also had the privilege of working with [Prof. Harish Kumar JR](https://scholar.google.com/citations?hl=en&user=6tpDcKIAAAAJ).
-<!-- In 2019, I was a Google Summer of Code ([GSoC](https://summerofcode.withgoogle.com/archive/2019/projects/6054863815835648/)) student for Open Robotics, where I worked on creating a documentation index for Gazebo. During my undergrad, I was also a part of my college's Autonomous Underwater Vehicle ([SRM-AUV](https://srmauvsoftware.github.io/)) team. -->
-
-On the side, I mentor undergraduate students who are getting started with research at the Research Society Manipal.
-<!-- On the side, I have been a [technical writer and editor](https://www.scoutapm.com/blog/author/mukul-khanna) for the [ScoutAPM](https://www.scoutapm.com) software development [blog](https://www.scoutapm.com/blog). Alongside, I've also dabbled with hosting a data science podcast ([Deep Neural Notebooks](https://www.youtube.com/playlist?list=PLKsk3K4Z-1AVwIzEi9pk-ayEh9uxdyweL)), where I interviewed academics and scientists about their research, insights and their journeys. I'm also interested in the ideas of [Zettelkasten](https://www.youtube.com/watch?v=lOY-drtTJX0) knowledge management and briefly took to [Youtube](https://www.youtube.com/channel/UC66w1T4oMv66Jn1LR5CW2yg) to share my experiences (which happened to garner 80k views!). -->
-
-
+On the side, I mentor undergraduates who are getting started with research at the Research Society Manipal.
