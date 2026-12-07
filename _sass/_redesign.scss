@@ -60,6 +60,7 @@ html { scroll-behavior: smooth; }
   }
   .section-nav-links {
     display: flex;
+    align-items: center;
     gap: 1.25rem;
     font-size: 0.9rem;
     a { color: var(--global-text-color-light); }
@@ -615,4 +616,40 @@ ol.bibliography > li:nth-child(even) .pub-thumb:hover { transform: translateY(-3
   .pond-z text { animation: none; }
   .pub-thumb:hover,
   ol.bibliography > li:nth-child(even) .pub-thumb:hover { transform: none; }
+}
+
+// Light / dark toggle ----------------------------------------------------------
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin-left: 0.25rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  &:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
+  &:focus { outline: none; }
+  &:focus-visible { box-shadow: 0 0 0 2px var(--global-theme-color); }
+  i { color: inherit; }
+  .fa-sun { display: none; }
+}
+
+// show the sun in dark mode (click to go light), the moon in light mode
+html[data-theme='dark'] .theme-toggle {
+  .fa-moon { display: none; }
+  .fa-sun { display: inline-block; }
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) .theme-toggle {
+    .fa-moon { display: none; }
+    .fa-sun { display: inline-block; }
+  }
 }

@@ -8,6 +8,9 @@ layout: default
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
       {% if site.cv_link %}<a href="{{ site.cv_link | relative_url }}">CV</a>{% endif %}
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </nav>
@@ -92,5 +95,31 @@ layout: default
       void frog.offsetWidth;
       frog.classList.add('is-hopping');
     });
+  })();
+</script>
+
+<script>
+  // Light/dark toggle: starts from the system setting, remembers the visitor's choice.
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function current() {
+      return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light');
+    }
+    function label() {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+      btn.setAttribute('title', 'Switch to ' + next + ' mode');
+    }
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    mq.addEventListener && mq.addEventListener('change', label);
+    label();
   })();
 </script>

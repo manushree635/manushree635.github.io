@@ -11,8 +11,10 @@
     - name: Prof. Deepti Ghadiyaram
       url: https://deeptigp.github.io/
   summary: >-
-    Working on a cross-resolution latent distillation framework that improves fine-grained
-    detail reconstruction in variational autoencoders.
+    Repurposing pretrained video diffusion models for image layer decomposition
+    ([LayersAsFrames](https://manushree635.github.io/LayersAsFrames/)), and restoring the fine
+    detail that low-resolution VAEs discard with a cross-resolution fine-tuning framework
+    ([FS-VAE](https://manushree635.github.io/fs-vae/)).
 
 - role: Graduate Student Researcher
   org: SHI Labs, Georgia Tech

@@ -1,10 +1,14 @@
 /*******************************************************************************
  * Themes
  * Every colour on the site comes from these variables. To change the accent,
- * edit --global-theme-color in both blocks.
+ * edit --global-theme-color in both mixins.
+ *
+ * Light is the default. Dark applies when the visitor picks it with the toggle
+ * (html[data-theme="dark"]) or, if they haven't picked, when their system
+ * prefers dark. Picking light with the toggle overrides a dark system setting.
  ******************************************************************************/
 
-:root {
+@mixin theme-light {
   --global-bg-color: #fbfaf7;
   --global-surface-color: #ffffff;
   --global-code-bg-color: #{$code-bg-color-light};
@@ -19,13 +23,10 @@
   --global-distill-app-color: #{$grey-color};
   --global-divider-color: rgba(31, 35, 40, 0.1);
   --global-nav-bg: rgba(251, 250, 247, 0.85);
-
-  .fa-sun { display: none; }
-  .fa-moon { display: inline-block; }
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-:root {
+@mixin theme-dark {
   --global-bg-color: #131416;
   --global-surface-color: #1b1d20;
   --global-code-bg-color: #{$code-bg-color-dark};
@@ -40,8 +41,12 @@
   --global-distill-app-color: #{$grey-color-light};
   --global-divider-color: rgba(255, 255, 255, 0.1);
   --global-nav-bg: rgba(19, 20, 22, 0.85);
-
-  .fa-sun { display: inline-block; }
-  .fa-moon { display: none; }
+  color-scheme: dark;
 }
+
+:root { @include theme-light; }
+html[data-theme='dark'] { @include theme-dark; }
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) { @include theme-dark; }
 }
