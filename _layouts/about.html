@@ -33,7 +33,7 @@ layout: default
 <main class="onepage">
 
   <section class="section section--first" id="about">
-    <h2 class="section-title">About</h2>
+    <h2 class="section-title"><span class="section-icon">{% include icons/lilypad.svg %}</span>About</h2>
     <div class="bio">
       {{ content }}
     </div>
@@ -41,7 +41,7 @@ layout: default
 
   <section class="section" id="publications">
     <div class="section-head">
-      <h2 class="section-title">Publications</h2>
+      <h2 class="section-title"><span class="section-icon">{% include icons/paperboat.svg %}</span>Publications</h2>
       <span class="section-note">* equal contribution</span>
     </div>
 
@@ -58,7 +58,7 @@ layout: default
   </section>
 
   <section class="section" id="experience">
-    <h2 class="section-title">Experience</h2>
+    <h2 class="section-title"><span class="section-icon">{% include icons/ripple.svg %}</span>Experience</h2>
     <ul class="exp">
       {% for job in site.data.experience %}
       <li class="exp-item">
