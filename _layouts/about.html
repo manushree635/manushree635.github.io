@@ -1,48 +1,80 @@
 ---
 layout: default
 ---
+<nav class="section-nav" aria-label="Sections">
+  <div class="container">
+    <a class="section-nav-name" href="#top">{{ site.first_name }} {{ site.last_name }}</a>
+    <div class="section-nav-links">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      {% if site.cv_link %}<a href="{{ site.cv_link | relative_url }}">CV</a>{% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="layout" id="top">
+
+  <aside class="sidebar">
+    {% if page.profile.image %}
+    <img class="sidebar-photo" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+    {% endif %}
+    <h1 class="sidebar-name">{{ site.first_name }} {{ site.last_name }}</h1>
+    {% if page.role %}<p class="sidebar-role">{{ page.role }}</p>{% endif %}
+    <ul class="sidebar-links">
+      {% if site.email %}<li><a href="mailto:{{ site.email | encode_email }}"><i class="fas fa-envelope"></i> Email</a></li>{% endif %}
+      {% if site.cv_link %}<li><a href="{{ site.cv_link | relative_url }}"><i class="ai ai-cv"></i> CV</a></li>{% endif %}
+      {% if site.scholar_userid %}<li><a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"><i class="ai ai-google-scholar"></i> Google Scholar</a></li>{% endif %}
+      {% if site.github_username %}<li><a href="https://github.com/{{ site.github_username }}"><i class="fab fa-github"></i> GitHub</a></li>{% endif %}
+      {% if site.linkedin_username %}<li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}"><i class="fab fa-linkedin"></i> LinkedIn</a></li>{% endif %}
+    </ul>
+  </aside>
+
 <main class="onepage">
 
-  <header class="intro">
-    <div class="intro-text">
-      <h1>{{ site.first_name }} {{ site.last_name }}</h1>
-      {% if page.role %}<p class="intro-role">{{ page.role }}</p>{% endif %}
-      <p class="intro-links">
-        {% if site.email %}<a href="mailto:{{ site.email | encode_email }}">Email</a>{% endif %}
-        {% if site.cv_link %}<a href="{{ site.cv_link | relative_url }}">CV</a>{% endif %}
-        {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
-        {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
-        {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{% endif %}
-      </p>
+  <section class="section section--first" id="about">
+    <h2 class="section-title">About</h2>
+    <div class="bio">
+      {{ content }}
     </div>
-    {% if page.profile.image %}
-    <img class="intro-photo" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+  </section>
+
+  <section class="section" id="publications">
+    <div class="section-head">
+      <h2 class="section-title">Publications</h2>
+      <span class="section-note">* equal contribution</span>
+    </div>
+
+    {% for y in page.publication_years %}
+    <div class="pub-year">
+      <div class="pub-year-label"><span>{{ y }}</span></div>
+      {% bibliography -f papers -q @*[selected=true,year={{y}}]* %}
+    </div>
+    {% endfor %}
+
+    {% if site.scholar_userid %}
+    <p class="pub-more">Full list on <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}&amp;sortby=pubdate">Google Scholar</a>.</p>
     {% endif %}
-  </header>
-
-  <section class="bio">
-    {{ content }}
   </section>
 
-  <section id="publications">
-    <h2>Publications</h2>
-    <p class="section-note">* equal contribution</p>
-    {% bibliography -f papers %}
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
+  <section class="section" id="experience">
+    <h2 class="section-title">Experience</h2>
     <ul class="exp">
       {% for job in site.data.experience %}
-      <li>
-        <div class="exp-head">
-          <span class="exp-org">{% if job.org_url %}<a href="{{ job.org_url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</span>
-          <span class="exp-dates">{{ job.dates }}</span>
+      <li class="exp-item">
+        <div class="exp-logo">{% if job.logo %}<img src="{{ job.logo | prepend: '/assets/img/logos/' | relative_url }}" alt="{{ job.org }}" loading="lazy">{% endif %}</div>
+        <div class="exp-body">
+          <div class="exp-head">
+            <span class="exp-org">{% if job.org_url %}<a href="{{ job.org_url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</span>
+            <span class="exp-dates">{{ job.dates }}</span>
+          </div>
+          <div class="exp-role">{{ job.role }}{% if job.advisors %} · with {% for a in job.advisors %}<a href="{{ a.url }}">{{ a.name }}</a>{% unless forloop.last %} and {% endunless %}{% endfor %}{% endif %}</div>
+          {% if job.summary %}<div class="exp-summary">{{ job.summary | markdownify }}</div>{% endif %}
         </div>
-        <div class="exp-role">{{ job.role }}{% if job.advisors %} · with {% for a in job.advisors %}<a href="{{ a.url }}">{{ a.name }}</a>{% unless forloop.last %} and {% endunless %}{% endfor %}{% endif %}</div>
       </li>
       {% endfor %}
     </ul>
   </section>
 
 </main>
+</div>

@@ -4,6 +4,8 @@ title: about
 permalink: /
 role: PhD student in Computer Science, Boston University
 
+publication_years: [2026, 2025, 2024]  # years to show; papers need selected={true} in papers.bib
+
 profile:
   image: profile_pic_manu.jpeg
 

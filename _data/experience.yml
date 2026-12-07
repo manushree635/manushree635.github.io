@@ -1,12 +1,12 @@
 # Entries for the experience page (_pages/projects.md), newest first.
-# Fields: role, org, org_url, location (optional), dates, logo, advisors (list of {name, url}),
+# Fields: role, org, org_url, location (optional), dates, logo (file in assets/img/logos/), advisors (list of {name, url}),
 #         collaborators (optional, same shape), summary (markdown allowed)
 
 - role: Graduate Research Assistant
   org: Boston University
   org_url: https://www.bu.edu/
   dates: Sep 2025 – Present
-  logo: https://upload.wikimedia.org/wikipedia/commons/3/31/Boston_University_wordmark.svg
+  logo: bu.svg
   advisors:
     - name: Prof. Deepti Ghadiyaram
       url: https://deeptigp.github.io/
@@ -18,7 +18,7 @@
   org: SHI Labs, Georgia Tech
   org_url: https://www.gatech.edu/
   dates: Aug 2023 – May 2025
-  logo: https://brand.gatech.edu/sites/default/files/inline-images/GTVertical_RGB.png
+  logo: gatech.png
   advisors:
     - name: Prof. Humphrey Shi
       url: https://www.humphreyshi.com/
@@ -34,7 +34,7 @@
   org: Adobe Research
   org_url: https://research.adobe.com/
   dates: Jun 2024 – Aug 2024
-  logo: https://www.adobe.com/federal/assets/svgs/adobe-logo.svg
+  logo: adobe.svg
   advisors:
     - name: Balaji Krishnamurthy
       url: https://scholar.google.com/citations?user=n8iUBg8AAAAJ&hl=en
@@ -46,7 +46,7 @@
   org: Neural Garage
   org_url: https://visualdub.in/
   dates: Feb 2023 – Jun 2023
-  logo: https://visualdub.in/svg/main-logo.svg
+  logo: neuralgarage.svg
   summary: >-
     Developed the voice-cloning module for VisualDub's lip-sync pipeline using text-to-speech
     synthesis across six languages, and improved existing lip-sync architectures by
@@ -56,7 +56,7 @@
   org: IBM Research
   org_url: https://research.ibm.com/labs/india
   dates: Jun 2022 – Sep 2022
-  logo: https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg
+  logo: ibm.svg
   advisors:
     - name: Dr. Diptikalyan Saha
       url: https://scholar.google.com/citations?hl=en&user=epwtlHgAAAAJ
@@ -68,7 +68,7 @@
   org: AI and Robotics Lab, IISc Bangalore
   org_url: https://aero.iisc.ac.in/people/suresh-sundaram/
   dates: Sep 2021 – Jun 2022
-  logo: https://iisc.ac.in/wp-content/uploads/2018/03/IISc-logo.jpg
+  logo: iisc.jpg
   advisors:
     - name: Prof. Suresh Sundaram
       url: https://scholar.google.com/citations?hl=en&user=5iAMbhMAAAAJ

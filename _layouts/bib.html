@@ -1,33 +1,50 @@
 ---
 ---
-{%- assign primary_url = entry.html -%}
-{%- if primary_url == nil and entry.arxiv -%}{%- assign primary_url = "https://arxiv.org/abs/" | append: entry.arxiv -%}{%- endif -%}
-{%- if primary_url == nil and entry.pdf -%}{%- assign primary_url = entry.pdf -%}{%- endif -%}
-<div class="pub" id="{{ entry.key }}">
-  <div class="pub-title">
-    {%- if primary_url -%}<a href="{{ primary_url }}">{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
-  </div>
-  {%- if entry.author_array.size > 0 %}
-  <div class="pub-authors">
-    {%- for author in entry.author_array -%}
-      {%- assign author_is_self = false -%}
-      {%- if author.last contains site.scholar.last_name and site.scholar.first_name contains author.first -%}{%- assign author_is_self = true -%}{%- endif -%}
-      {%- unless forloop.first -%}{%- if forloop.last -%}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif -%}{%- endunless -%}
-      {%- if author_is_self -%}<strong>{{ author.first }} {{ author.last }}</strong>{%- else -%}{{ author.first }} {{ author.last }}{%- endif -%}
-    {%- endfor -%}
-  </div>
+{%- assign paper_url = nil -%}
+{%- if entry.arxiv -%}{%- assign paper_url = "https://arxiv.org/abs/" | append: entry.arxiv -%}
+{%- elsif entry.pdf -%}{%- if entry.pdf contains '://' -%}{%- assign paper_url = entry.pdf -%}{%- else -%}{%- assign paper_url = entry.pdf | prepend: '/assets/pdf/' | relative_url -%}{%- endif -%}
+{%- endif -%}
+{%- assign primary_url = entry.html | default: paper_url -%}
+<div class="pub{% if entry.img %} pub--thumb{% endif %}" id="{{ entry.key }}">
+  {%- if entry.img %}
+  <a class="pub-thumb" href="{{ primary_url | default: '#' }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ entry.img | prepend: '/' | relative_url }}" alt="" loading="lazy">
+  </a>
   {%- endif %}
-  <div class="pub-venue">
-    <em>{%- if entry.type == "inproceedings" -%}{{ entry.booktitle }}{%- else -%}{{ entry.journal }}{%- endif -%}</em>{%- if entry.year %}, {{ entry.year }}{% endif -%}
-    {%- if entry.note %}<span class="pub-note"> · {{ entry.note }}</span>{% endif -%}
-  </div>
-  <div class="pub-links">
-    {%- assign links = "" -%}
-    {%- if entry.html %}<a href="{{ entry.html }}">project page</a>{% endif -%}
-    {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif -%}
-    {%- if entry.pdf %}<a href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}">pdf</a>{% endif -%}
-    {%- if entry.code %}<a href="{{ entry.code }}">code</a>{% endif -%}
-    {%- if entry.poster %}<a href="{% if entry.poster contains '://' %}{{ entry.poster }}{% else %}{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}{% endif %}">poster</a>{% endif -%}
-    {%- if entry.slides %}<a href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}">slides</a>{% endif -%}
+  <div class="pub-body">
+    <div class="pub-title">
+      {%- if primary_url -%}<a href="{{ primary_url }}">{{ entry.title }}</a>{%- else -%}{{ entry.title }}{%- endif -%}
+    </div>
+
+    {%- if entry.tldr %}
+    <p class="pub-tldr"><span class="pub-tldr-label">TLDR</span>{{ entry.tldr }}</p>
+    {%- endif %}
+
+    {%- if entry.author_array.size > 0 %}
+    <div class="pub-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign author_is_self = false -%}
+        {%- if author.last contains site.scholar.last_name and site.scholar.first_name contains author.first -%}{%- assign author_is_self = true -%}{%- endif -%}
+        {%- unless forloop.first %}, {% endunless -%}
+        {%- if author_is_self -%}<span class="pub-self">{{ author.first }} {{ author.last | remove: '*' }}</span>{% if author.last contains '*' %}*{% endif %}{%- else -%}{{ author.first }} {{ author.last }}{%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif %}
+
+    <div class="pub-meta">
+      {%- if entry.abbr %}<span class="pill pill--venue" title="{{ entry.journal }}">{{ entry.abbr }}</span>{% endif -%}
+      {%- if entry.venue %}<span class="pill">{{ entry.venue }}</span>{% endif -%}
+      {%- if entry.year %}<span class="pill">{{ entry.year }}</span>{% endif -%}
+      {%- if entry.abbr2 -%}
+        <span class="pill-sep"></span>
+        <span class="pill pill--venue">{{ entry.abbr2 }}</span>
+        {%- if entry.venue2 %}<span class="pill">{{ entry.venue2 }}</span>{% endif -%}
+        {%- if entry.year2 %}<span class="pill">{{ entry.year2 }}</span>{% endif -%}
+      {%- endif -%}
+      <span class="pill-sep"></span>
+      {%- if entry.html %}<a class="pub-link" href="{{ entry.html }}"><i class="fas fa-globe"></i> Webpage</a>{% endif -%}
+      {%- if paper_url %}<a class="pub-link" href="{{ paper_url }}"><i class="fas fa-file-alt"></i> Paper</a>{% endif -%}
+      {%- if entry.code %}<a class="pub-link" href="{{ entry.code }}"><i class="fab fa-github"></i> Code</a>{% endif -%}
+    </div>
   </div>
 </div>
