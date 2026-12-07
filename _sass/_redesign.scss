@@ -99,7 +99,7 @@ html { scroll-behavior: smooth; }
 
 .layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 190px minmax(0, 1fr);
   gap: 4rem;
   align-items: start;
 }
@@ -112,7 +112,7 @@ html { scroll-behavior: smooth; }
 
 .sidebar-photo {
   display: block;
-  width: 180px;
+  width: 150px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 25%;
@@ -122,7 +122,7 @@ html { scroll-behavior: smooth; }
 
 .sidebar-name {
   font-family: $font-serif;
-  font-size: 1.7rem;
+  font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -212,8 +212,8 @@ ol.bibliography {
 
 .pub--thumb {
   display: grid;
-  grid-template-columns: 176px minmax(0, 1fr);
-  gap: 1.4rem;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 1.1rem;
   align-items: start;
 }
 
@@ -221,7 +221,7 @@ ol.bibliography {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 176px;
+  width: 128px;
   aspect-ratio: 4 / 3;
   margin-top: 0.2rem;
   background: #fff;
@@ -285,10 +285,10 @@ ol.bibliography {
 
 .pill {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 500;
   line-height: 1;
-  padding: 0.32rem 0.6rem;
+  padding: 0.28rem 0.5rem;
   border-radius: 999px;
   border: 1px solid var(--global-divider-color);
   color: var(--global-text-color-light);
@@ -315,9 +315,9 @@ ol.bibliography {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.88rem;
-  margin-right: 0.5rem;
-  i { font-size: 0.8em; }
+  font-size: 0.85rem;
+  margin-right: 0.4rem;
+  i { font-size: 0.75em; }
 }
 
 .pub-more {
@@ -336,21 +336,22 @@ ol.bibliography {
 
 .exp-item {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 1.1rem;
-  margin-bottom: 1.75rem;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
 }
 
 .exp-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  margin-top: 0.15rem;
+  border-radius: 8px;
   background: #fff;
   border: 1px solid var(--global-divider-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 4px;
   img { max-width: 100%; max-height: 100%; object-fit: contain; }
 }
 
@@ -422,9 +423,9 @@ ol.bibliography {
 
 @media (max-width: 576px) {
   .pub--thumb { grid-template-columns: 1fr; gap: 0.75rem; }
-  .pub-thumb { width: 100%; max-width: 360px; aspect-ratio: 16 / 9; }
-  .exp-item { grid-template-columns: 40px minmax(0, 1fr); gap: 0.9rem; }
-  .exp-logo { width: 40px; height: 40px; }
+  .pub-thumb { width: 100%; max-width: 240px; aspect-ratio: 16 / 9; }
+  .exp-item { grid-template-columns: 32px minmax(0, 1fr); gap: 0.8rem; }
+  .exp-logo { width: 32px; height: 32px; }
   .sidebar-name { font-size: 1.45rem; }
   .section-nav .container { justify-content: flex-start; }
   .section-nav-links { gap: 1rem; }
