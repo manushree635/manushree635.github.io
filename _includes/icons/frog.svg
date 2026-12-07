@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
   <circle cx="9.5" cy="10" r="5.5" fill="#7cc99b"/>
   <circle cx="22.5" cy="10" r="5.5" fill="#7cc99b"/>
   <ellipse cx="16" cy="19.5" rx="13.5" ry="10.5" fill="#7cc99b"/>
