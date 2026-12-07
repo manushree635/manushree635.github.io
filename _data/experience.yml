@@ -1,0 +1,79 @@
+# Entries for the experience page (_pages/projects.md), newest first.
+# Fields: role, org, org_url, location (optional), dates, logo, advisors (list of {name, url}),
+#         collaborators (optional, same shape), summary (markdown allowed)
+
+- role: Graduate Research Assistant
+  org: Boston University
+  org_url: https://www.bu.edu/
+  dates: Sep 2025 – Present
+  logo: https://upload.wikimedia.org/wikipedia/commons/3/31/Boston_University_wordmark.svg
+  advisors:
+    - name: Prof. Deepti Ghadiyaram
+      url: https://deeptigp.github.io/
+  summary: >-
+    Working on a cross-resolution latent distillation framework that improves fine-grained
+    detail reconstruction in variational autoencoders.
+
+- role: Graduate Student Researcher
+  org: SHI Labs, Georgia Tech
+  org_url: https://www.gatech.edu/
+  dates: Aug 2023 – May 2025
+  logo: https://brand.gatech.edu/sites/default/files/inline-images/GTVertical_RGB.png
+  advisors:
+    - name: Prof. Humphrey Shi
+      url: https://www.humphreyshi.com/
+  collaborators:
+    - name: Prof. Judy Hoffman
+      url: https://faculty.cc.gatech.edu/~judy/
+  summary: >-
+    Built generalist multimodal LLMs spanning image, audio, and video, and improved the
+    smoothness of diffusion model latent spaces
+    ([Smooth Diffusion](https://shi-labs.github.io/Smooth-Diffusion/), CVPR 2024).
+
+- role: ML Research Intern
+  org: Adobe Research
+  org_url: https://research.adobe.com/
+  dates: Jun 2024 – Aug 2024
+  logo: https://www.adobe.com/federal/assets/svgs/adobe-logo.svg
+  advisors:
+    - name: Balaji Krishnamurthy
+      url: https://scholar.google.com/citations?user=n8iUBg8AAAAJ&hl=en
+  summary: >-
+    Developed a tool to evaluate how well LLMs follow instructions and user intent for complex
+    prompts ([CoPrompter](https://arxiv.org/abs/2411.06099), IUI 2025).
+
+- role: ML Intern
+  org: Neural Garage
+  org_url: https://visualdub.in/
+  dates: Feb 2023 – Jun 2023
+  logo: https://visualdub.in/svg/main-logo.svg
+  summary: >-
+    Developed the voice-cloning module for VisualDub's lip-sync pipeline using text-to-speech
+    synthesis across six languages, and improved existing lip-sync architectures by
+    synthesizing neutral-expression videos.
+
+- role: Research Intern
+  org: IBM Research
+  org_url: https://research.ibm.com/labs/india
+  dates: Jun 2022 – Sep 2022
+  logo: https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg
+  advisors:
+    - name: Dr. Diptikalyan Saha
+      url: https://scholar.google.com/citations?hl=en&user=epwtlHgAAAAJ
+  summary: >-
+    Worked with the Trusted AI team on interpretability repair of ML models: porting
+    explanations from a target model onto an already-deployed model according to user needs.
+
+- role: Research Intern
+  org: AI and Robotics Lab, IISc Bangalore
+  org_url: https://aero.iisc.ac.in/people/suresh-sundaram/
+  dates: Sep 2021 – Jun 2022
+  logo: https://iisc.ac.in/wp-content/uploads/2018/03/IISc-logo.jpg
+  advisors:
+    - name: Prof. Suresh Sundaram
+      url: https://scholar.google.com/citations?hl=en&user=5iAMbhMAAAAJ
+    - name: Dr. Chandan Gautam
+      url: https://scholar.google.com/citations?hl=en&user=G-e_OoIAAAAJ
+  summary: >-
+    Worked on zero-shot domain generalization in vision, continual zero-shot learning for text
+    classification, and improving robustness for open-set detection.

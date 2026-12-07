@@ -483,7 +483,7 @@ footer.sticky-bottom {
     color: #fff;
     background: var(--global-text-color-light);
   }
-  .pub-badge--conference { background: var(--global-theme-color); }
+  .pub-badge--conference { background: var(--global-theme-color); color: var(--global-bg-color); }
   .pub-badge--workshop   { background: transparent; color: var(--global-theme-color); box-shadow: inset 0 0 0 1px var(--global-theme-color); }
   .pub-badge--preprint   { background: transparent; color: var(--global-text-color-light); box-shadow: inset 0 0 0 1px var(--global-text-color-light); }
   .pub-badge--thesis     { background: var(--global-text-color); color: var(--global-bg-color); }
