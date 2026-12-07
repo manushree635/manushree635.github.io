@@ -78,3 +78,20 @@ layout: default
 
 </main>
 </div>
+
+<script>
+  // Click the frog beside the name: it hops and sends out a ripple.
+  (function () {
+    var frog = document.querySelector('.name-frog');
+    if (!frog) return;
+    frog.addEventListener('click', function () {
+      var ring = document.createElement('span');
+      ring.className = 'frog-ripple';
+      frog.appendChild(ring);
+      ring.addEventListener('animationend', function () { ring.remove(); });
+      frog.classList.remove('is-hopping');
+      void frog.offsetWidth;
+      frog.classList.add('is-hopping');
+    });
+  })();
+</script>
