@@ -7,7 +7,7 @@ role: PhD student in Computer Science, Boston University
 publication_years: [2026, 2025, 2024]  # years to show; papers need selected={true} in papers.bib
 
 profile:
-  image: profile.png
+  image: profile.jpg
 
 news: false  # includes a list of news items
 selected_papers: false # includes a list of papers marked as "selected={true}"
