@@ -49,6 +49,8 @@ html { scroll-behavior: smooth; }
     justify-content: space-between;
     gap: 1rem;
     height: 52px;
+    padding-left: 0;
+    padding-right: 0;
   }
   .section-nav-name {
     font-family: $font-serif;
@@ -196,11 +198,6 @@ html { scroll-behavior: smooth; }
     color: var(--global-text-color-light);
   }
   a:hover i { color: var(--global-theme-color); }
-}
-
-.section-nav {
-  .section-nav-name { display: none; }
-  .container { justify-content: flex-end; }
 }
 
 .section--first {
@@ -486,6 +483,7 @@ ol.bibliography {
   .exp-item { grid-template-columns: 32px minmax(0, 1fr); gap: 0.8rem; }
   .exp-logo { width: 32px; height: 32px; }
   .sidebar-name { font-size: 1.45rem; }
+  .section-nav .section-nav-name { display: none; }
   .section-nav .container { justify-content: flex-start; }
   .section-nav-links { gap: 1rem; }
   .exp-head { flex-direction: column; gap: 0; }
