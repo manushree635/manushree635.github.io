@@ -1,305 +1,204 @@
 %-------------------------
-% Resume in Latex
-% Based on: Jake Gutierrez / https://github.com/sb2nov/resume
-% License : MIT
-%------------------------
+% CV of Manushree Vasu
+%-------------------------
+\documentclass[letterpaper,10.5pt]{article}
 
-\documentclass[letterpaper,11pt]{article}
-
-\usepackage{amssymb}
-\usepackage[empty]{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.75in, top=0.75in, bottom=0.7in]{geometry}
 \usepackage{titlesec}
-\usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true, linkcolor=blue, filecolor=magenta, urlcolor=blue}
-\usepackage{iftex}
-\ifpdftex
-  \input{glyphtounicode}
-  \pdfgentounicode=1
-\fi
+\usepackage{xcolor}
+\usepackage{fontawesome}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
 
-%----------FONT OPTIONS----------
-\usepackage[default]{sourcesanspro}
+%---------- Colours and links ----------
+\definecolor{linkblue}{HTML}{1A0DAB}
+\hypersetup{colorlinks=true, urlcolor=linkblue, linkcolor=linkblue}
+\newcommand{\lnk}[2]{\href{#1}{#2}}
 
+%---------- Page header / footer ----------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+\fancyhead[R]{\small\lnk{https://manushree635.github.io/}{manushree635.github.io}}
+\fancyfoot[C]{\small\thepage}
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+%---------- Section style ----------
+\titleformat{\section}{\needspace{5\baselineskip}\large\bfseries\MakeUppercase}{}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
 
-\urlstyle{same}
-
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=1.5em
+\setlength{\parskip}{0pt}
 \raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+%---------- Building blocks ----------
+% \school{Institution}{Location}{Dates}{Degree}{Details}
+\newcommand{\school}[5]{%
+  \needspace{4\baselineskip}%
+  \textbf{#1}, #2 \hfill #3\\
+  \textit{#4}%
+  \ifx\relax#5\relax\else\\#5\fi
+  \par\vspace{6pt}}
 
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
-}
+\newcounter{pubno}
+% \pub{Title}{Authors}{Links}{Venue}  (numbered [1], [2], ...; put \label{pub:key} inside the title, cite with \pref{key})
+\newcommand{\pub}[4]{%
+  \needspace{3\baselineskip}%
+  {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \refstepcounter{pubno}\textbf{[\arabic{pubno}]\ #1}\\
+  #2 \,|\, \mbox{#3}\\
+  \textit{#4}\par}\vspace{6pt}}
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
+% \pubw: same as \pub, but the links start their own line
+\newcommand{\pubw}[4]{%
+  \needspace{3\baselineskip}%
+  {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+  \refstepcounter{pubno}\textbf{[\arabic{pubno}]\ #1}\\
+  #2\\
+  \mbox{#3}\\
+  \textit{#4}\par}\vspace{6pt}}
 
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
+\newcommand{\me}{\textbf{Manushree Vasu}}
+\newcommand{\web}[1]{\mbox{\lnk{#1}{\faGlobe\ Webpage}}}
+\newcommand{\paper}[1]{\mbox{\lnk{#1}{\faFileTextO\ Paper}}}
+\newcommand{\code}[1]{\mbox{\lnk{#1}{\faGithub\ Code}}}
 
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+% \job{Organisation}{Location}{Role}{Dates}
+\newcommand{\job}[4]{%
+  \needspace{4\baselineskip}%
+  \textbf{#1} \hfill #2\\
+  \textit{#3} \hfill #4\par\vspace{2pt}}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\setlist[itemize]{leftmargin=1.4em, topsep=2pt, itemsep=1pt, parsep=0pt, label=\textbullet}
+\newcommand{\jobend}{\vspace{6pt}}
+\newcommand{\who}[1]{\newline\textit{#1}}
+\newcommand{\pref}[1]{[\ref{pub:#1}]}
 
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%
+%==========================================
 \begin{document}
 
-%----------HEADING----------
-\begin{center}
-    {\huge \textbf{Manushree Vasu}} \\ \vspace{4pt}
-    \normalsize
-    +1 (404) 451-9763 \, $\diamond$ \,
-    \href{mailto:manushree635@gmail.com}{manushree635@gmail.com}
-    \\ \vspace{2pt}
-    \href{https://www.linkedin.com/in/v-manushree}{LinkedIn} \, $\diamond$ \,
-    \href{https://github.com/manushree635}{GitHub} \, $\diamond$ \,
-    \href{https://scholar.google.com/citations?user=-PdDL2EAAAAJ&hl=en}{Google Scholar}
-\end{center}
+%---------- Heading ----------
+{\LARGE\bfseries Manushree Vasu}\\[3pt]
+\lnk{mailto:manushree635@gmail.com}{manushree635@gmail.com} ---
+\lnk{https://www.linkedin.com/in/v-manushree}{LinkedIn} ---
+\lnk{https://manushree635.github.io/}{Website} ---
+\lnk{https://scholar.google.com/citations?user=-PdDL2EAAAAJ&hl=en}{Google Scholar} ---
+\lnk{https://github.com/manushree635}{Github}
 
-%-------------RESEARCH INTERESTS---------------
-\vspace{-.2cm}
-\section{Research Interests}
-\begin{itemize}[leftmargin=0.15in, label={}]
-    \item\small{Representation Learning, Generative Models, Multimodal Learning,  Vision Language Models, Interpretability}
+%---------- Education ----------
+\section{Education}
+
+\school{Boston University}{Boston, United States}{Sep 2025 --- Present}
+  {Ph.D. in Computer Science}
+  {Advisor: \lnk{https://deeptigp.github.io/}{Prof. Deepti Ghadiyaram}}
+
+\school{Georgia Institute of Technology}{Atlanta, United States}{Aug 2023 --- May 2025}
+  {Master of Science in Computer Science (Thesis Track)}
+  {Thesis: \lnk{https://repository.gatech.edu/server/api/core/bitstreams/6f47c688-e55b-4e1e-b60e-531e0f963393/content}{Extending Multimodal Large Language Models Beyond Single Modalities}\\
+   Advisor: \lnk{https://www.humphreyshi.com/}{Prof. Humphrey Shi}\\
+   Thesis Committee: \lnk{https://www.humphreyshi.com/}{Prof. Humphrey Shi}, \lnk{https://faculty.cc.gatech.edu/~judy/}{Prof. Judy Hoffman}, \lnk{https://www.cc.gatech.edu/people/zsolt-kira}{Prof. Zsolt Kira}}
+
+\school{Manipal Institute of Technology}{Manipal, India}{2019 --- 2023}
+  {Bachelor of Technology in Computer Science and Engineering}
+  {}
+
+%---------- Publications ----------
+\section{Publications}
+
+\pub{LayersAsFrames: Image Layer Decomposition as Video Generation\label{pub:layers}}
+  {\me*, Raghudeep Gadde*, Varun Jampani, Deepti Ghadiyaram}
+  {\web{https://manushree635.github.io/LayersAsFrames/} \,|\, \paper{https://arxiv.org/abs/2612.06004}}
+  {Under submission}
+
+\pub{Frequency-Steered VAEs: Restoring Fine Details in Low-Resolution Latents\label{pub:fsvae}}
+  {\me, Vicky Kalogeiton, Hovhannes Margaryan, Dahye Kim, Deepti Ghadiyaram}
+  {\web{https://manushree635.github.io/fs-vae/} \,|\, \paper{https://arxiv.org/abs/2612.02680}}
+  {Under submission; WiML, ICML 2026 (as SHARP-VAE)}
+
+\pub{CoPrompter: User-Centric Evaluation of LLM Instruction Alignment\\for Improved Prompt Engineering\label{pub:coprompter}}
+  {Ishika Joshi*, Simra Shahid*, Shreeya Venneti*, \me*, Yantao Zheng, Yunyao Li, Balaji Krishnamurthy, Gromit Yeuk-Yin Chan}
+  {\web{https://ishikajoshi.github.io/coprompter-webpage/} \,|\, \paper{https://arxiv.org/abs/2411.06099}}
+  {IUI 2025}
+
+\pub{Smooth Diffusion: Crafting Smooth Latent Spaces in Diffusion Models\label{pub:smoothdiff}}
+  {Jiayi Guo*, Xingqian Xu*, Yifan Pu, Zanlin Ni, Chaofei Wang, \me, Shiji Song, Gao Huang, Humphrey Shi}
+  {\web{https://shi-labs.github.io/Smooth-Diffusion/} \,|\, \paper{https://openaccess.thecvf.com/content/CVPR2024/html/Guo_Smooth_Diffusion_Crafting_Smooth_Latent_Spaces_in_Diffusion_Models_CVPR_2024_paper.html} \,|\, \code{https://github.com/SHI-Labs/Smooth-Diffusion}}
+  {CVPR 2024}
+
+\pub{Efficient Gender Debiasing of Pre-trained Indic Language Models\label{pub:gender}}
+  {Neeraja Kirtane*, \me*, Aditya Kane*}
+  {\paper{https://arxiv.org/abs/2209.03661} \,|\, \code{https://github.com/manushree635/mitigating_bias}}
+  {Deployable AI, AAAIW 2023}
+
+\pub{Continual Visual Question Answering for Disaster Response Systems\label{pub:cvqa}}
+  {Aditya Kane*, \me*, Sahil Khose*}
+  {\paper{https://arxiv.org/abs/2209.10320} \,|\, \code{https://github.com/manushree635/continual_vqa}}
+  {Tackling Climate Change with Machine Learning, NeurIPSW 2022}
+
+\pubw{Extraction of Color Information from Images for Generation of Colored Outlines and Sketches\label{pub:xci}}
+  {\me*, Sameer Saxena*, Parna Chowdhury*, M Varma*, Harsh Rathod*, Ankita Ghosh, Sahil Khose}
+  {\paper{https://arxiv.org/abs/2108.11554} \,|\, \code{https://github.com/manushree635/XCI-Sketch}}
+  {MLCD, DGM, CtrlGen \& New in ML, NeurIPSW 2021 (Oral)}
+
+\pub{A Studious Approach to Semi-Supervised Learning\label{pub:ssl}}
+  {Sahil Khose*, Shruti Jain*, \me*}
+  {\paper{https://arxiv.org/abs/2109.08924} \,|\, \code{https://github.com/manushree635/studious_ssl}}
+  {ICBINB, NeurIPSW 2021}
+
+\textit{* denotes equal contribution}
+
+%---------- Experience ----------
+\section{Research \& Work Experience}
+
+\job{Boston University}{Boston, United States}{Graduate Research Assistant}{Sep 2025 --- Present}
+\begin{itemize}
+  \item \textbf{Image Layer Decomposition with Video Diffusion Priors:} Recast layer decomposition as image-to-video generation, repurposing the inherent priors of pretrained video diffusion models to recover editable layers. Trained on 20K public images, it outperforms prior work while being \textbf{4.2--7.8$\times$ faster} at inference. \pref{layers}\who{Advisors: \lnk{https://deeptigp.github.io/}{Deepti Ghadiyaram}, \lnk{https://scholar.google.com/citations?user=zeOmOScAAAAJ&hl=en}{Raghudeep Gadde}, \lnk{https://varunjampani.github.io/}{Varun Jampani}}
+  \item \textbf{High-Frequency Detail Recovery in VAEs:} Showed that VAE compression disproportionately discards fine detail at low resolutions, and proposed a cross-resolution fine-tuning framework in which a high-resolution VAE supervises its low-resolution counterpart, yielding a plug-and-play replacement for latent diffusion pipelines. \pref{fsvae}\who{Advisors: \lnk{https://deeptigp.github.io/}{Deepti Ghadiyaram}, \lnk{https://vicky.kalogeiton.info/}{Vicky Kalogeiton}}
+\end{itemize}
+\jobend
+
+\job{SHI Labs \,|\, Georgia Institute of Technology}{Atlanta, United States}{Graduate Student Researcher}{Aug 2023 --- May 2025}
+\begin{itemize}
+  \item \textbf{Generalist Multimodal LLMs:} Built a jointly trained 7B multimodal LLM spanning image, audio, and video that outperforms larger specialist and generalist models on vision and audio benchmarks, and characterized cross-modal interaction and interference.\who{Advisors: \lnk{https://www.humphreyshi.com/}{Humphrey Shi}, \lnk{https://faculty.cc.gatech.edu/~judy/}{Judy Hoffman}}
+  \item \textbf{Smooth Diffusion Latent Spaces:} Exposed the non-smoothness of diffusion latent spaces and helped develop diffusion models whose smooth latents improve image interpolation, inversion, and editing. \pref{smoothdiff}\who{Advisor: \lnk{https://www.humphreyshi.com/}{Humphrey Shi}}
+\end{itemize}
+\jobend
+
+\job{Adobe Research}{Noida, India}{Research Intern \,|\, Advisor: \lnk{https://scholar.google.com/citations?user=n8iUBg8AAAAJ&hl=en}{Balaji Krishnamurthy}}{Jun 2024 --- Aug 2024}
+\begin{itemize}
+  \item \textbf{Evaluating LLM Instruction Alignment:} Built CoPrompter, a tool that breaks complex prompts into atomic criteria and pinpoints which requirements an LLM's response fails to satisfy, so prompt engineers can see exactly where outputs diverge from user intent. \pref{coprompter}
+\end{itemize}
+\jobend
+
+\job{Neural Garage}{Bangalore, India}{Machine Learning Intern \,|\, \lnk{https://drive.google.com/file/d/1qpep91M-2Fofa21jRisp-LKZmBKEbqdC/view?usp=sharing}{Report} \,|\, \lnk{https://drive.google.com/file/d/10m9iA4oW8vqGOi_5-hwhnyX5G5hZqoUZ/view?usp=sharing}{Recommendation}}{Feb 2023 --- Jun 2023}
+\begin{itemize}
+  \item Stabilized lip-sync generation for \lnk{https://visualdub.in/}{VisualDub} by neutralizing each frame's facial expression via 3D face coefficients before re-synthesizing the lower face from audio, reducing jitter and mouth motion during silence.
+  \item Built the voice-cloning module on VITS, an end-to-end text-to-speech model, generating natural-sounding speech in a target speaker's voice across six languages.
+\end{itemize}
+\jobend
+
+\job{IBM Research}{Bangalore, India}{Research Intern \,|\, Advisor: \lnk{https://scholar.google.co.in/citations?user=epwtlHgAAAAJ&hl=en}{Diptikalyan Saha} \,|\, \lnk{https://drive.google.com/file/d/1yIbO2-HFf9BWnyeZ9uX7RMG3jdqk0Fba/view?usp=sharing}{Report}}{Jun 2022 --- Sep 2022}
+\begin{itemize}
+  \item Worked with the Trusted AI team on explainability repair, editing a deployed model so that its explanations match those of a model the user prefers, and proposed two model-agnostic methods based on LIME-guided local sample generation and anchor-based rule editing, evaluated across multiple models and datasets.
+\end{itemize}
+\jobend
+
+\job{AI and Robotics Lab \,|\, Indian Institute of Science}{Bangalore, India}{Research Intern \,|\, Advisors: \lnk{https://scholar.google.com/citations?hl=en&user=5iAMbhMAAAAJ}{Suresh Sundaram}, \lnk{https://scholar.google.com/citations?hl=en&user=G-e_OoIAAAAJ}{Chandan Gautam}}{Sep 2021 --- Jun 2022}
+\begin{itemize}
+  \item Worked on zero-shot domain generalization in vision, continual zero-shot learning for text classification, and robustness for open-set detection.
 \end{itemize}
 
-%-----------EDUCATION-----------
-\vspace{-.2cm}
-\section{Education}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Boston University}{Boston, MA, USA}
-      {Ph.D. in Computer Science}{2025 -- Present}
-      \resumeItemListStart
-        \resumeItem{Advisor: \href{https://deeptigp.github.io/}{Prof. Deepti Ghadiyaram}}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Georgia Institute of Technology}{Atlanta, GA, USA}
-      {M.S. in Computer Science}{2023 -- 2025}
-      \resumeItemListStart
-        \resumeItem{Thesis: \textit{Extending Multimodal Large Language Models Beyond Single Modality} \textcolor{red}{[T1]}}
-        \resumeItem{Advisors: \href{https://www.humphreyshi.com/}{Prof. Humphrey Shi}, \href{https://faculty.cc.gatech.edu/~judy/}{Prof. Judy Hoffman}}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Manipal Institute of Technology}{Manipal, India}
-      {B.Tech in Computer Science and Engineering}{2019 -- 2023}
-
-  \resumeSubHeadingListEnd
-
-%-----------EXPERIENCE-----------
-\section{Research Experience}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-        {Boston University}{Sep 2025 -- Present}
-        {Graduate Research Assistant $|$ Advisor: \href{https://deeptigp.github.io/}{Prof. Deepti Ghadiyaram}}{}
-        \resumeItemListStart
-          \resumeItem{Developed a cross-resolution  distillation framework that enhances fine-grained image reconstruction in variational autoencoders by leveraging information from high-resolution teacher latents to low-resolution student latents. \textcolor{red}{[W1]}}
-          \resumeItem{Designed a frequency-aware supervision objective that complements conventional pixel and perceptual losses by explicitly preserving high-frequency image details, enabling improved reconstruction quality.}
-        \resumeItemListEnd
-
-    \resumeSubheading
-        {SHI Labs, Georgia Institute of Technology}{Aug 2023 -- May 2025}
-        {Graduate Student Researcher $|$ Advisor: \href{https://www.humphreyshi.com/}{Prof. Humphrey Shi}}{}
-        \resumeItemListStart
-          \resumeItem{Improved the smoothness of diffusion model latent spaces, yielding gains on editing and interpolation tasks. \textcolor{red}{[C2]}}
-          \resumeItem{Built generalist MLLMs spanning image, audio, and video, and characterized cross-modal interaction and interference. \textcolor{red}{[T1]}}
-        \resumeItemListEnd
-
-    \resumeSubheading
-        {Adobe Research, India}{Jun 2024 -- Aug 2024}
-        {Research Intern $|$ Advisor: \href{https://scholar.google.com/citations?user=n8iUBg8AAAAJ\&hl=en}{Balaji Krishnamurthy}}{}
-        \resumeItemListStart
-          \resumeItem{Evaluated alignment between user intent and LLM output under complex, multi-requirement prompts, and built a tool that attributes misalignment to specific prompt components. \textcolor{red}{[C1]}}
-        \resumeItemListEnd
-
-    \resumeSubheading
-        {Neural Garage, Bangalore, India}{Feb 2023 -- Jun 2023}
-        {Machine Learning Intern $|$ \href{https://drive.google.com/file/d/1qpep91M-2Fofa21jRisp-LKZmBKEbqdC/view?usp=sharing}{Report} $|$ \href{https://drive.google.com/file/d/10m9iA4oW8vqGOi_5-hwhnyX5G5hZqoUZ/view?usp=sharing}{Recommendation}}{}
-        \resumeItemListStart
-          \resumeItem{Developed the voice-cloning module for \href{https://visualdub.in/}{VisualDub}, applying text-to-speech synthesis across six languages, and improved existing lip-sync architectures by synthesizing neutral-expression videos.}
-        \resumeItemListEnd
-
-    \resumeSubheading
-        {IBM Research, Bangalore, India}{Jun 2022 -- Sep 2022}
-        {Summer Research Intern $|$ Advisor: \href{https://scholar.google.co.in/citations?user=epwtlHgAAAAJ\&hl=en}{Dr. Diptikalyan Saha} $|$ \href{https://drive.google.com/file/d/1yIbO2-HFf9BWnyeZ9uX7RMG3jdqk0Fba/view?usp=sharing}{Report}}{}
-        \resumeItemListStart
-          \resumeItem{Worked with the Trusted AI team on interpretability repair of ML models, porting explanations from a target model onto an already-deployed model according to user needs.}
-        \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
-
-%------------------------------------
-% PUBLICATIONS
-%------------------------------------
-\section{Publications}
-\vspace{-0.3em}
-{\hfill\small\textit{$*$ denotes equal contribution}}
-\vspace{-15pt}
-
-\subsection*{\normalsize Thesis}
-\vspace{-6pt}
-\resumeSubHeadingListStart
-
-\resumeSubheading
-{T1. Extending Multimodal Large Language Models Beyond Single Modality}{}
-{M.S. Thesis, Georgia Tech $|$ \href{https://repository.gatech.edu/server/api/core/bitstreams/6f47c688-e55b-4e1e-b60e-531e0f963393/content}{Thesis} $|$ Advisors: \href{https://www.humphreyshi.com/}{Prof. Humphrey Shi}, \href{https://faculty.cc.gatech.edu/~judy/}{Prof. Judy Hoffman}}{}
-\resumeItemListStart
-  \resumeItem{Designed a lightweight, jointly-trained 7B multimodal LLM that outperforms larger specialist and generalist models on vision and audio benchmarks by reducing cross-modal interference through a simplified architecture and curated data.}
-\resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-\vspace{-4pt}
-\subsection*{\normalsize Conference Papers}
-\vspace{-6pt}
-\resumeSubHeadingListStart
-
-\resumeSubheading
-{C1. CoPrompter: User-Centric Evaluation of LLM Instruction Alignment for Improved Prompt Engineering}{}
-{\textbf{IUI 2025} $|$ \href{https://arxiv.org/abs/2411.06099}{Paper}}{}
-\resumeItemListStart
-  \resumeItem{\textit{\textbf{Manushree Vasu}$*$, et al.}}
-  \resumeItem{Automated the detection of misalignment in complex task instructions, enabling fine-grained assessment of the instruction-following ability of LLMs across individual prompt components.}
-\resumeItemListEnd
-
-\resumeSubheading
-{C2. Smooth Diffusion: Crafting Smooth Latent Spaces in Diffusion Models}{\emph{Poster}}
-{\textbf{CVPR 2024} $|$ \href{https://openaccess.thecvf.com/content/CVPR2024/html/Guo_Smooth_Diffusion_Crafting_Smooth_Latent_Spaces_in_Diffusion_Models_CVPR_2024_paper.html}{Paper} $|$ \href{https://github.com/SHI-Labs/Smooth-Diffusion}{GitHub} $|$ \href{https://shi-labs.github.io/Smooth-Diffusion/}{Website}}{}
-\resumeItemListStart
-  \resumeItem{\textit{Jiayi Guo, Xingqian Xu, Yifan Pu, Zanlin Ni, Chaofei Wang, \textbf{Manushree Vasu}, Shiji Song, Gao Huang, Humphrey Shi}}
-  \resumeItem{Exposed the non-smoothness of diffusion latent spaces and introduced a class of diffusion models that are both smooth and high-performing at multiple downstream tasks such as image editing, interpolation, etc.}
-\resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-\vspace{-4pt}
-\subsection*{\normalsize Workshop Papers}
-\vspace{-6pt}
-
-\resumeSubHeadingListStart
-
-    \resumeSubheading
-        {W1. SHARP-VAE: Steerable High-Frequency-Aware Reconstruction Preservation for VAEs}{}
-        {WiML Workshop, \textbf{ICML 2026} \enspace|\enspace
-        Advisors: \href{https://deeptigp.github.io/}{Prof.~Deepti Ghadiyaram} , \href{https://vicky.kalogeiton.info/}{Prof. Vicky Kalogeiton}}{}
-
-    \resumeItemListStart
-        \resumeItem{Proposed a cross-resolution distillation framework that transfers high-frequency information from high-resolution latent representations to low-resolution VAEs, improving fine-grained detail reconstruction.}
-    \resumeItemListEnd
-
-\resumeSubheading
-{W2. Efficient Gender Debiasing of Pre-trained Indic Language Models}{\emph{Proceedings}}
-{Workshop on Deployable AI at \textbf{AAAI 2023} $|$ \href{https://arxiv.org/abs/2209.03661}{Paper} $|$ \href{https://github.com/manushree635/mitigating_bias}{Code}}{}
-\resumeItemListStart
-  \resumeItem{\textit{Neeraja Kirtane$*$, \textbf{Manushree Vasu}$*$, Aditya Kane$*$}}
-  \resumeItem{Quantified association bias between profession and gender in Indic-language models, and mitigated it by efficiently fine-tuning on a novel dataset.}
-\resumeItemListEnd
-
-\resumeSubheading
-{W3. Continual Visual Question Answering for Disaster Response Systems}{\emph{Poster}}
-{Tackling Climate Change with Machine Learning at \textbf{NeurIPS 2022} $|$ \href{https://arxiv.org/abs/2209.10320}{Paper} $|$ \href{https://github.com/manushree635/continual_vqa}{Code}}{}
-\resumeItemListStart
-  \resumeItem{\textit{Aditya Kane$*$, \textbf{Manushree Vasu}$*$, Sahil Khose$*$}}
-  \resumeItem{Developed a continual-learning setup for visual question answering in disaster response using experience replay, and analyzed zero-shot CLIP performance against supervised training on pre-trained CLIP embeddings.}
-\resumeItemListEnd
-
-\resumeSubheading
-{W4. Extraction of Color Information from Images for Generation of Colored Outlines and Sketches}{\textcolor{red}{\emph{\textbf{Oral}}}}
-{MLCD, DGM, CtrlGen, and New in ML at \textbf{NeurIPS 2021} $|$ \href{https://arxiv.org/abs/2108.11554}{Paper} $|$ \href{https://github.com/manushree635/XCI-Sketch}{Code}}{}
-\resumeItemListStart
-  \resumeItem{\textit{\textbf{Manushree Vasu}$*$, Sameer Saxena$*$, Parna Chowdhury$*$, M Varma$*$, Harsh Rathod$*$, Ankita Ghosh, Sahil Khose}}
-  \resumeItem{Developed a modified conditional GAN for colored-sketch generation and an unsupervised k-means approach for rendering colored outlines from images.}
-\resumeItemListEnd
-
-\resumeSubheading
-{W5. A Studious Approach to Semi-Supervised Learning}{\emph{Poster}}
-{ICBINB at \textbf{NeurIPS 2021} $|$ \href{https://arxiv.org/abs/2109.08924}{Paper} $|$ \href{https://github.com/manushree635/studious_ssl}{Code}}{}
-\resumeItemListStart
-  \resumeItem{\textit{Sahil Khose$*$, Shruti Jain$*$, \textbf{Manushree Vasu}$*$}}
-  \resumeItem{Ran an ablation study of distillation for real-time deployment in a semi-supervised setting on CIFAR-10, comparing EfficientNet-b5, ResNet18, and MobileNet-V3-Large across four label splits to quantify the benefit of model compression.}
-\resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-%-----------TEACHING-----------
-\section{Teaching}
-\resumeSubHeadingListStart
-\resumeSubheading
-  {\href{https://www.humphreyshi.com/vision}{Computer Vision (CS 6476 / 4476)}, Georgia Institute of Technology}{Fall 2023 -- Spring 2025}
-  {Head Teaching Assistant $|$ Instructor: Prof. Humphrey Shi}{4 semesters}
-  \resumeItemListStart
-    \resumeItem{Led the teaching staff across four semesters: coordinated grading, designed and revised assignments, and held weekly office hours.}
-  \resumeItemListEnd
-\resumeSubHeadingListEnd
-
-%-----------PROJECTS-----------
-\section{Selected Projects}
-\resumeSubHeadingListStart
-
-\resumeSubheading
-  {Assessing the Visual Capacity of Vision-Language Models}{\href{https://drive.google.com/file/d/1HMdkUYNzpSa0BWXzgzivMYy7QCaX03Ij/view?usp=sharing}{Report}}
-  {Advanced Computer Vision $|$ Instructor: \href{https://faculty.cc.gatech.edu/~hays/}{Prof. James Hays}}{Spring 2024}
-  \resumeItemListStart
-    \resumeItem{Analyzed the visual components of MLLMs, focusing on the alignment of visual features to the language model and measuring robustness to visual perturbations such as augmentations and pixel attacks.}
-  \resumeItemListEnd
-
-\resumeSubheading
-  {Machine Unlearning with Selective Task Arithmetic and LoRA}{\href{https://www.youtube.com/watch?v=I7czqbN_k90}{Video}}
-  {Machine Learning with Limited Supervision $|$ Instructor: \href{https://faculty.cc.gatech.edu/~judy/}{Prof. Judy Hoffman}}{Fall 2023}
-  \resumeItemListStart
-    \resumeItem{Developed a method using the Fisher information matrix to selectively update task vectors of pre-trained models, retaining overall performance while forgetting targeted data, and adapted LoRA for efficient forgetting of small sample sets in both text and vision.}
-  \resumeItemListEnd
-
-\resumeSubheading
-  {Out-of-Distribution Detection using XAI Techniques for ViTs}{\href{https://drive.google.com/file/d/1pD-prxcAQAS9vdKYo1tovT_I8l9nD5WT/view?usp=sharing}{Report}}
-  {Explainable AI $|$ Instructor: \href{https://faculty.cc.gatech.edu/~chernova/}{Prof. Sonia Chernova}}{Fall 2023}
-  \resumeItemListStart
-    \resumeItem{Developed a weighted locality-score method using attention flow and gradient attention maps to detect out-of-distribution samples for Vision Transformers.}
-  \resumeItemListEnd
-
-\resumeSubHeadingListEnd
+%---------- Teaching & Mentorship ----------
+\section{Teaching \& Mentorship}
+\begin{itemize}
+  \item \textbf{Head Teaching Assistant:} Led the course staff of \lnk{https://www.humphreyshi.com/vision-cs6476-fall-2023}{CS 6476/4476 Computer Vision} at Georgia Tech for four semesters from Fall 2023 to Spring 2025, coordinating grading, designing assignments, and holding office hours.
+  \item \textbf{Research Mentor:} Mentored Avika Shukla (high school) through the BU Mentorship Program, and mentored undergraduates getting started with research at the \lnk{https://rsm-website.vercel.app/}{Research Society Manipal}.
+\end{itemize}
 
 \end{document}
