@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-role: PhD student in Computer Science, Boston University
+role: PhD Student in CS<br>Boston University
 
 publication_years: [2026, 2025, 2024]  # years to show; papers need selected={true} in papers.bib
 
