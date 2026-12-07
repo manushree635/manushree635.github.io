@@ -19,7 +19,7 @@ layout: default
     {% if page.profile.image %}
     <img class="sidebar-photo" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
     {% endif %}
-    <h1 class="sidebar-name">{{ site.first_name }} {{ site.last_name }}</h1>
+    <h1 class="sidebar-name">{{ site.first_name }} {{ site.last_name }}<span class="name-frog">{% include icons/frog.svg %}</span></h1>
     {% if page.role %}<p class="sidebar-role">{{ page.role }}</p>{% endif %}
     <ul class="sidebar-links">
       {% if site.email %}<li><a href="mailto:{{ site.email | encode_email }}"><i class="fas fa-envelope"></i> Email</a></li>{% endif %}
